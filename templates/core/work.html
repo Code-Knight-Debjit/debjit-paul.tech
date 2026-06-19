@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load core_filters %}
+
+{% block title %}Work — Debjit Paul{% endblock %}
+{% block meta_description %}Case studies: Anupam Bearings, SASP academic platform, CyberGuard security platform.{% endblock %}
+
+{% block content %}
+<div style="padding-top:52px;">
+  <div class="site-wrap">
+
+    <!-- Page header -->
+    <div style="padding:72px 0 0;">
+      <p class="t-label reveal" style="margin-bottom:14px;">Work</p>
+      <h1 class="t-display reveal" style="margin-bottom:12px;">Three systems.<br>All in production.</h1>
+      <p class="t-body reveal" style="max-width:480px;padding-bottom:48px;">
+        End-to-end — from the database schema to the Docker Compose stack to the live URL.
+        Not one of these is a prototype.
+      </p>
+    </div>
+
+    <!-- Cases -->
+    {% for p in projects %}
+    <div id="{{ p.slug }}" class="reveal" style="
+      border-top:1px solid var(--border);
+      padding:56px 0;
+      {% if forloop.last %}border-bottom:1px solid var(--border);{% endif %}">
+
+      <!-- Top: meta row -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+        <div style="width:3px;height:24px;border-radius:2px;background:{{ p.accent }};"></div>
+        <h2 class="t-heading">{{ p.title }}</h2>
+        <div style="flex:1;height:1px;background:var(--border);margin:0 12px;"></div>
+        <span class="tag">{{ p.category }}</span>
+        <span style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);">{{ p.year }}</span>
+      </div>
+
+      <!-- Body: two col -->
+      <div style="display:grid;grid-template-columns:5fr 4fr;gap:48px;align-items:start;">
+
+        <!-- Left -->
+        <div>
+          <p style="font-size:0.75rem;color:var(--text-3);font-family:var(--font-mono);margin-bottom:6px;">{{ p.client }}</p>
+          <p class="t-body" style="font-size:1rem;line-height:1.7;margin-bottom:28px;">{{ p.tagline }}</p>
+
+          <!-- Outcome -->
+          <div style="display:flex;gap:10px;padding:16px 18px;
+                      background:var(--bg-1);border:1px solid var(--border);
+                      border-left:2px solid {{ p.accent }};border-radius:0 6px 6px 0;
+                      margin-bottom:28px;">
+            <div style="flex:1;">
+              <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);
+                        letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Outcome</p>
+              <p style="font-size:0.875rem;color:var(--text-2);line-height:1.65;">{{ p.outcome }}</p>
+            </div>
+          </div>
+
+          <!-- Stack -->
+          <div>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);
+                      letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">Stack</p>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              {% for tech in p.stack %}
+                <span class="tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: metrics -->
+        <div style="border-left:1px solid var(--border);padding-left:40px;display:flex;flex-direction:column;gap:0;">
+          {% if p.slug == 'anupam-bearings' %}
+            {% for m in "28+|Product lines catalogued|24 / 7|AI inquiry handling|0|Developer effort to update catalogue"|split:"|" %}
+              {% if forloop.counter|divisibleby:2 %}
+              {% else %}
+                {% with next_idx=forloop.counter %}
+                <div style="padding:20px 0;{% if not forloop.last %}border-bottom:1px solid var(--border);{% endif %}">
+                  <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;font-family:var(--font-sans);">{{ m }}</p>
+                </div>
+                {% endwith %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+
+          {% if p.slug == 'anupam-bearings' %}
+          <div style="padding:20px 0;border-bottom:1px solid var(--border);">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">28+</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">Product lines catalogued</p>
+          </div>
+          <div style="padding:20px 0;border-bottom:1px solid var(--border);">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">24/7</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">AI inquiry handling</p>
+          </div>
+          <div style="padding:20px 0;">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">0</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">Developer effort to update</p>
+          </div>
+          {% elif p.slug == 'sasp' %}
+          <div style="padding:20px 0;border-bottom:1px solid var(--border);">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">4,000+</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">Students served</p>
+          </div>
+          <div style="padding:20px 0;border-bottom:1px solid var(--border);">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">~2–3 days</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">Admin time saved per cycle</p>
+          </div>
+          <div style="padding:20px 0;">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">&lt;1s</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">Result lookup (cached)</p>
+          </div>
+          {% elif p.slug == 'cyberguard' %}
+          <div style="padding:20px 0;border-bottom:1px solid var(--border);">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">10</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">Docker services</p>
+          </div>
+          <div style="padding:20px 0;border-bottom:1px solid var(--border);">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">$0</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">LLM inference cost</p>
+          </div>
+          <div style="padding:20px 0;">
+            <p style="font-size:1.75rem;font-weight:600;color:var(--text-1);letter-spacing:-0.03em;">&lt;100ms</p>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-top:4px;">Honeypot response time</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div style="height:80px;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  @media(max-width:900px){
+    div[style*="grid-template-columns:5fr 4fr"]{grid-template-columns:1fr!important;}
+    div[style*="border-left:1px solid var(--border);padding-left:40px"]{border-left:none!important;padding-left:0!important;border-top:1px solid var(--border);padding-top:28px!important;display:grid!important;grid-template-columns:1fr 1fr 1fr!important;}
+    div[style*="border-left:1px solid var(--border);padding-left:40px"] > div{border-bottom:none!important;}
+  }
+</style>
+{% endblock %}

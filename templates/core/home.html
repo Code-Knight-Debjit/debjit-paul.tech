@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% load static core_filters %}
+
+{% block title %}Debjit Paul — Engineer who builds complete systems{% endblock %}
+
+{% block content %}
+
+<!-- ══ HERO (preserved) ═══════════════════════════════════════════════════ -->
+<section style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:52px;">
+  <div class="bg-grid" style="position:absolute;inset:0;pointer-events:none;"></div>
+  <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);
+              width:800px;height:400px;
+              background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,0.07) 0%,transparent 70%);
+              pointer-events:none;"></div>
+
+  <div class="site-wrap" style="position:relative;z-index:1;padding-top:80px;padding-bottom:80px;width:100%;">
+    <div id="hero-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+
+      <!-- Left -->
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;
+                    padding:4px 12px 4px 8px;border-radius:20px;
+                    border:1px solid var(--border);background:var(--bg-1);margin-bottom:32px;"
+             class="reveal">
+          <span class="status-dot"></span>
+          <span style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);letter-spacing:0.06em;">AVAILABLE FOR WORK</span>
+        </div>
+
+        <h1 class="t-display reveal" style="margin-bottom:20px;">
+          Engineer who builds<br>
+          <span style="color:var(--text-3);">complete systems.</span>
+        </h1>
+
+        <p class="t-body reveal" style="max-width:420px;margin-bottom:36px;">
+          {{ bio_short }} Every project goes all the way to production — not a prototype, a shipped system.
+        </p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;" class="reveal">
+          <a href="/work/" class="btn btn-primary">
+            View work
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a href="/contact/" class="btn btn-secondary">Get in touch</a>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:36px;" class="reveal">
+          {% for t in "Django|FastAPI|PostgreSQL|Docker|FAISS|Ollama|Nginx"|split:"|" %}
+            <span class="tag">{{ t }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Right: Terminal -->
+      <div class="terminal reveal" id="hero-terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot" style="background:#ff5f57;"></span>
+          <span class="terminal-dot" style="background:#ffbd2e;"></span>
+          <span class="terminal-dot" style="background:#28ca41;"></span>
+          <span style="flex:1;text-align:center;font-size:0.6875rem;color:var(--text-3);">debjit@studio — bash</span>
+        </div>
+        <div class="terminal-body" id="terminal-output" style="min-height:260px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORK ═══════════════════════════════════════════════════════════════ -->
+<div class="site-wrap">
+
+  <!-- Section header -->
+  <div style="display:flex;align-items:baseline;gap:16px;padding:64px 0 0;">
+    <span class="t-label reveal">Selected work</span>
+    <div style="flex:1;height:1px;background:var(--border);"></div>
+    <a href="/work/" style="font-size:0.75rem;color:var(--text-3);transition:color 140ms;"
+       onmouseover="this.style.color='var(--text-1)'"
+       onmouseout="this.style.color='var(--text-3)'">All projects →</a>
+  </div>
+
+  <!-- Work rows -->
+  {% for p in projects %}
+  <div class="work-row reveal" id="proj-{{ p.slug }}" style="padding:40px 0;">
+    <!-- Left: identity -->
+    <div style="padding-right:40px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span class="tag">{{ p.category }}</span>
+        <span style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);">{{ p.year }}</span>
+      </div>
+      <p class="t-title" style="margin-bottom:4px;">{{ p.title }}</p>
+      <p style="font-size:0.75rem;color:var(--text-3);margin-bottom:20px;">{{ p.client }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;">
+        {% for tech in p.stack|slice:":5" %}
+          <span class="tag">{{ tech }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Right: description + metric -->
+    <div style="border-left:1px solid var(--border);padding-left:40px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+      <p class="t-body" style="line-height:1.7;">{{ p.tagline }}</p>
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:14px 16px;
+                  background:var(--bg-1);border:1px solid var(--border);border-radius:6px;">
+        <span class="status-dot" style="margin-top:3px;"></span>
+        <p style="font-size:0.8125rem;color:var(--text-2);line-height:1.6;">
+          <span style="color:var(--text-1);font-weight:500;">Outcome — </span>{{ p.outcome }}
+        </p>
+      </div>
+      <a href="/work/#{{ p.slug }}" style="font-size:0.8125rem;color:var(--text-3);
+                                           display:inline-flex;align-items:center;gap:6px;
+                                           transition:color 140ms;"
+         onmouseover="this.style.color='var(--accent)'"
+         onmouseout="this.style.color='var(--text-3)'">
+        Full case study →
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+
+  <!-- ══ HOW I WORK ══════════════════════════════════════════════════════ -->
+  <div style="display:flex;align-items:baseline;gap:16px;padding-top:0;">
+    <span class="t-label reveal">How I work</span>
+    <div style="flex:1;height:1px;background:var(--border);"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--border);">
+    {% for item in "Ships to production,Not a prototype person. Every project I take on goes live.|Constraints-first thinking,The right architecture depends on budget — not the most impressive stack.|Depth over breadth,Three well-understood tools beat ten half-known ones."|split:"|" %}
+      {% with parts=item|split:"," %}
+      <div style="padding:32px 28px;{% if not forloop.last %}border-right:1px solid var(--border);{% endif %}" class="reveal">
+        <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--accent);
+                  letter-spacing:0.08em;margin-bottom:14px;">0{{ forloop.counter }}</p>
+        <p class="t-title" style="margin-bottom:10px;">{{ parts.0 }}</p>
+        <p class="t-small" style="line-height:1.65;">{{ parts.1 }}</p>
+      </div>
+      {% endwith %}
+    {% endfor %}
+  </div>
+
+  <!-- ══ SPLIT CTA ═══════════════════════════════════════════════════════ -->
+  <div style="display:flex;align-items:baseline;gap:16px;padding-top:0;">
+    <span class="t-label reveal">Work with me</span>
+    <div style="flex:1;height:1px;background:var(--border);"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--border);margin-bottom:80px;">
+    <div style="padding:40px 40px 40px 0;border-right:1px solid var(--border);" class="reveal">
+      <p class="t-label" style="margin-bottom:20px;color:var(--text-3);">For employers</p>
+      <p class="t-title" style="margin-bottom:10px;">Looking to hire?</p>
+      <p class="t-small" style="margin-bottom:28px;line-height:1.7;max-width:320px;">
+        Download my resume for a full breakdown of experience, education, and what I've shipped.
+      </p>
+      <a href="/static/assets/debjit-paul-cv.pdf" download class="btn btn-secondary">Download Resume ↓</a>
+    </div>
+    <div style="padding:40px 0 40px 40px;" class="reveal">
+      <p class="t-label" style="margin-bottom:20px;color:var(--accent);">For clients</p>
+      <p class="t-title" style="margin-bottom:10px;">Need a system built?</p>
+      <p class="t-small" style="margin-bottom:28px;line-height:1.7;max-width:320px;">
+        I'm co-founding an engineering agency. Custom software, AI solutions, digital infrastructure — let's talk.
+      </p>
+      <a href="/contact/" class="btn btn-primary">Get in touch →</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  @media (max-width:900px){
+    #hero-grid{grid-template-columns:1fr!important;}
+    #hero-terminal{display:none!important;}
+    .work-row{grid-template-columns:1fr!important;}
+    .work-row > div:last-child{border-left:none!important;padding-left:0!important;border-top:1px solid var(--border);padding-top:24px!important;}
+    div[style*="grid-template-columns:1fr 1fr 1fr"]{grid-template-columns:1fr!important;}
+    div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+    div[style*="border-right:1px solid var(--border)"]{border-right:none!important;padding-right:0!important;border-bottom:1px solid var(--border);padding-bottom:32px!important;}
+    div[style*="padding-left:40px"]:not(.terminal-body){padding-left:0!important;}
+  }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var out=document.getElementById('terminal-output');
+  if(!out) return;
+
+  var lines=[
+    {type:'cmd',text:'debjit init --studio'},
+    {type:'out',text:'Initializing engineering studio...'},
+    {type:'ok', text:'✓ Django 5.0  ·  PostgreSQL 16  ·  Docker'},
+    {type:'ok', text:'✓ FAISS loaded  ·  Ollama (llama3) ready'},
+    {type:'ok', text:'✓ Nginx configured  ·  Gunicorn workers: 3'},
+    {type:'blank'},
+    {type:'cmd',text:'git log --oneline -3'},
+    {type:'out',text:'a3f1c2e  feat: RAG chatbot for Anupam Bearings'},
+    {type:'out',text:'9d82b4a  feat: 4k-student exam portal (SASP)'},
+    {type:'out',text:'1e5f7c3  feat: AI honeypot platform (CyberGuard)'},
+    {type:'blank'},
+    {type:'cmd',text:'docker ps'},
+    {type:'out',text:'NAME       STATUS'},
+    {type:'out',text:'web        Up — healthy'},
+    {type:'out',text:'db         Up — healthy'},
+    {type:'out',text:'nginx      Up — healthy'},
+    {type:'cursor'},
+  ];
+
+  var delay=500;
+  lines.forEach(function(l){
+    delay += l.type==='cmd' ? 220 : 100;
+    (function(line,d){
+      setTimeout(function(){
+        var el=document.createElement('div');
+        el.className='term-line';
+        if(line.type==='blank'){el.style.height='8px';}
+        else if(line.type==='cursor'){el.innerHTML='<span class="term-prompt">❯</span><span class="cursor"></span>';}
+        else if(line.type==='cmd'){el.innerHTML='<span class="term-prompt">❯</span><span class="term-cmd"> '+line.text+'</span>';}
+        else if(line.type==='ok'){el.innerHTML='<span style="padding-left:18px;color:var(--green);">'+line.text+'</span>';}
+        else{el.innerHTML='<span style="padding-left:18px;color:var(--text-2);">'+line.text+'</span>';}
+        out.appendChild(el);
+        requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('show');});});
+      },d);
+    })(l,delay);
+  });
+});
+</script>
+{% endblock %}

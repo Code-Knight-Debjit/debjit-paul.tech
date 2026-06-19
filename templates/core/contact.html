@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — Debjit Paul{% endblock %}
+{% block meta_description %}Get in touch with Debjit Paul — for employer enquiries, client work, or anything else.{% endblock %}
+
+{% block content %}
+<div style="padding-top:52px;">
+  <div class="site-wrap">
+
+    <div style="padding:72px 0 0;">
+      <p class="t-label reveal" style="margin-bottom:14px;">Contact</p>
+      <h1 class="t-display reveal" style="margin-bottom:12px;">Let's talk.</h1>
+      <p class="t-body reveal" style="max-width:440px;padding-bottom:48px;">
+        I read every message. Typical response within 24 hours for anything that looks like a real conversation.
+      </p>
+    </div>
+
+    <div style="border-top:1px solid var(--border);display:grid;grid-template-columns:2fr 3fr;gap:0;">
+
+      <!-- Left: channels -->
+      <div style="padding:48px 48px 48px 0;border-right:1px solid var(--border);" class="reveal">
+
+        <!-- Direct -->
+        <p class="t-label" style="margin-bottom:20px;">Direct channels</p>
+
+        <a href="mailto:{{ site.email }}" style="
+          display:flex;align-items:center;gap:12px;padding:14px 0;
+          border-bottom:1px solid var(--border);text-decoration:none;
+          transition:color 140ms;" class="channel-row">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:var(--text-3);flex-shrink:0;">
+            <path stroke-linecap="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+          </svg>
+          <div>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-bottom:2px;letter-spacing:0.06em;text-transform:uppercase;">Email</p>
+            <p style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-2);">{{ site.email }}</p>
+          </div>
+          <span style="margin-left:auto;font-size:0.75rem;color:var(--text-3);">↗</span>
+        </a>
+
+        <a href="{{ site.github }}" target="_blank" rel="noopener" style="
+          display:flex;align-items:center;gap:12px;padding:14px 0;
+          border-bottom:1px solid var(--border);text-decoration:none;
+          transition:color 140ms;" class="channel-row">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" style="color:var(--text-3);flex-shrink:0;">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <div>
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-3);margin-bottom:2px;letter-spacing:0.06em;text-transform:uppercase;">GitHub</p>
+            <p style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-2);">@Code-Knight-Debjit</p>
+          </div>
+          <span style="margin-left:auto;font-size:0.75rem;color:var(--text-3);">↗</span>
+        </a>
+
+        <!-- Note -->
+        <div style="margin-top:32px;padding:16px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1);">
+          <p class="t-label" style="margin-bottom:8px;">For employers</p>
+          <p style="font-size:0.8125rem;color:var(--text-3);line-height:1.65;">
+            Select "Employer / Recruiter" in the form — I'll include my full resume in the reply.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div style="padding:48px 0 48px 48px;" class="reveal">
+        <form method="POST" style="display:flex;flex-direction:column;gap:20px;">
+          {% csrf_token %}
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <label style="display:block;font-family:var(--font-mono);font-size:0.6875rem;
+                            color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;
+                            margin-bottom:8px;">Name</label>
+              <input type="text" name="name" required placeholder="Your name" style="
+                width:100%;background:var(--bg-1);border:1px solid var(--border);
+                border-radius:6px;padding:9px 12px;font-size:0.875rem;
+                color:var(--text-1);outline:none;transition:border-color 140ms;font-family:inherit;"
+                onfocus="this.style.borderColor='var(--accent)'"
+                onblur="this.style.borderColor='var(--border)'"/>
+            </div>
+            <div>
+              <label style="display:block;font-family:var(--font-mono);font-size:0.6875rem;
+                            color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;
+                            margin-bottom:8px;">Email</label>
+              <input type="email" name="email" required placeholder="you@example.com" style="
+                width:100%;background:var(--bg-1);border:1px solid var(--border);
+                border-radius:6px;padding:9px 12px;font-size:0.875rem;
+                color:var(--text-1);outline:none;transition:border-color 140ms;font-family:inherit;"
+                onfocus="this.style.borderColor='var(--accent)'"
+                onblur="this.style.borderColor='var(--border)'"/>
+            </div>
+          </div>
+
+          <div>
+            <label style="display:block;font-family:var(--font-mono);font-size:0.6875rem;
+                          color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;
+                          margin-bottom:8px;">You are</label>
+            <select name="intent" style="
+              width:100%;background:var(--bg-1);border:1px solid var(--border);
+              border-radius:6px;padding:9px 12px;font-size:0.875rem;
+              color:var(--text-2);outline:none;transition:border-color 140ms;font-family:inherit;cursor:pointer;"
+              onfocus="this.style.borderColor='var(--accent)'"
+              onblur="this.style.borderColor='var(--border)'">
+              <option value="employer">Employer / Recruiter</option>
+              <option value="client">Potential Client</option>
+              <option value="collab">Looking to collaborate</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display:block;font-family:var(--font-mono);font-size:0.6875rem;
+                          color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;
+                          margin-bottom:8px;">Message</label>
+            <textarea name="message" required rows="6"
+              placeholder="What are you working on? What do you need?" style="
+              width:100%;background:var(--bg-1);border:1px solid var(--border);
+              border-radius:6px;padding:9px 12px;font-size:0.875rem;
+              color:var(--text-1);outline:none;transition:border-color 140ms;
+              font-family:inherit;resize:vertical;line-height:1.6;"
+              onfocus="this.style.borderColor='var(--accent)'"
+              onblur="this.style.borderColor='var(--border)'"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px 16px;">
+            Send message
+            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div style="height:80px;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  input::placeholder,textarea::placeholder{color:var(--text-3);}
+  select option{background:var(--bg-2);color:var(--text-1);}
+  .channel-row:hover svg{color:var(--text-1)!important;}
+  .channel-row:hover p:last-child{color:var(--text-1)!important;}
+  @media(max-width:900px){
+    div[style*="grid-template-columns:2fr 3fr"]{grid-template-columns:1fr!important;}
+    div[style*="border-right:1px solid var(--border)"]{border-right:none!important;padding-right:0!important;border-bottom:1px solid var(--border);padding-bottom:40px!important;}
+    div[style*="padding-left:48px"]{padding-left:0!important;padding-top:40px!important;}
+    div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load core_filters %}
+
+{% block title %}About — Debjit Paul{% endblock %}
+{% block meta_description %}Software engineer based in West Bengal, India — building complete digital systems.{% endblock %}
+
+{% block content %}
+<div style="padding-top:52px;">
+  <div class="site-wrap">
+
+    <!-- Header -->
+    <div style="padding:72px 0 0;">
+      <p class="t-label reveal" style="margin-bottom:14px;">About</p>
+      <h1 class="t-display reveal" style="margin-bottom:0;">Hi. I'm Debjit.</h1>
+    </div>
+
+    <!-- Bio section -->
+    <div style="border-top:1px solid var(--border);margin-top:48px;
+                display:grid;grid-template-columns:3fr 2fr;gap:64px;padding:56px 0;">
+
+      <!-- Left: text -->
+      <div class="reveal">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <p class="t-body">{{ bio_long }}</p>
+          <p class="t-body">
+            My projects are the clearest way to understand how I work — each one is a full system,
+            not a feature. An industrial supplier got a website, a self-managed product catalogue,
+            and a 24/7 AI chatbot running entirely on their own server. A college got a
+            payment-integrated portal, dual-verification workflows, and auto-generated hall tickets.
+          </p>
+          <p class="t-body">
+            I care about systems thinking more than any specific technology. The right architecture
+            for a ₹30,000 project is not the same as the right architecture for a ₹3,00,000 project,
+            even if the surface features look the same.
+          </p>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;">
+          <a href="/static/assets/debjit-paul-cv.pdf" download class="btn btn-secondary">Download Resume ↓</a>
+          <a href="{{ site.github }}" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
+          <a href="/contact/" class="btn btn-primary">Get in touch</a>
+        </div>
+      </div>
+
+      <!-- Right: meta -->
+      <div style="display:flex;flex-direction:column;gap:0;border-left:1px solid var(--border);padding-left:40px;" class="reveal">
+
+        <!-- Location -->
+        <div style="padding-bottom:24px;border-bottom:1px solid var(--border);margin-bottom:24px;">
+          <p class="t-label" style="margin-bottom:10px;">Location</p>
+          <p style="font-size:0.9375rem;color:var(--text-1);margin-bottom:2px;">West Bengal, India</p>
+          <p style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-3);">UTC+5:30 · IST</p>
+        </div>
+
+        <!-- Currently -->
+        <div style="padding-bottom:24px;border-bottom:1px solid var(--border);margin-bottom:24px;">
+          <p class="t-label" style="margin-bottom:14px;">Currently</p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <span class="status-dot" style="margin-top:4px;flex-shrink:0;"></span>
+              <span style="font-size:0.8125rem;color:var(--text-2);line-height:1.6;">Co-founding an engineering agency — custom software, AI, and digital infrastructure</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--border-2);margin-top:4px;flex-shrink:0;"></span>
+              <span style="font-size:0.8125rem;color:var(--text-2);line-height:1.6;">Building debjit-paul.tech in public</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--border-2);margin-top:4px;flex-shrink:0;"></span>
+              <span style="font-size:0.8125rem;color:var(--text-2);line-height:1.6;">Open to senior engineering roles</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strongest in -->
+        <div>
+          <p class="t-label" style="margin-bottom:14px;">Strongest in</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            {% for skill in strongest_in %}
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="width:1px;height:14px;background:var(--accent);flex-shrink:0;"></span>
+                <span style="font-size:0.8125rem;color:var(--text-2);">{{ skill }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Principles -->
+    <div style="border-top:1px solid var(--border);">
+      <div style="display:flex;align-items:baseline;gap:16px;padding:32px 0 0;">
+        <span class="t-label">How I work</span>
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--border);">
+        {% for item in "Ships to production,Not a figma-to-prototype person. Every project goes live.|Constraints-first,The right architecture depends on budget and timeline — not the most impressive stack.|Depth over breadth,Three well-understood tools beat ten half-known ones."|split:"|" %}
+          {% with parts=item|split:"," %}
+          <div style="padding:32px 28px;{% if not forloop.last %}border-right:1px solid var(--border);{% endif %}" class="reveal">
+            <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--accent);letter-spacing:0.08em;margin-bottom:12px;">0{{ forloop.counter }}</p>
+            <p class="t-title" style="margin-bottom:8px;">{{ parts.0 }}</p>
+            <p class="t-small" style="line-height:1.65;">{{ parts.1 }}</p>
+          </div>
+          {% endwith %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div style="height:80px;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  @media(max-width:900px){
+    div[style*="grid-template-columns:3fr 2fr"]{grid-template-columns:1fr!important;gap:40px!important;}
+    div[style*="border-left:1px solid var(--border);padding-left:40px"]{border-left:none!important;padding-left:0!important;border-top:1px solid var(--border);padding-top:32px!important;}
+    div[style*="grid-template-columns:1fr 1fr 1fr"]{grid-template-columns:1fr!important;}
+    div[style*="border-right:1px solid var(--border)"]{border-right:none!important;border-bottom:1px solid var(--border);}
+  }
+</style>
+{% endblock %}

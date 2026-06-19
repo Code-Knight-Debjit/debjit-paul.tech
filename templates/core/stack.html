@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Stack — Debjit Paul{% endblock %}
+{% block meta_description %}The tools I actually use in production — Django, PostgreSQL, Docker, FAISS, Ollama, and more.{% endblock %}
+
+{% block content %}
+<div style="padding-top:52px;">
+  <div class="site-wrap">
+
+    <div style="padding:72px 0 0;">
+      <p class="t-label reveal" style="margin-bottom:14px;">Stack</p>
+      <h1 class="t-display reveal" style="margin-bottom:12px;">Tools I actually use.</h1>
+      <p class="t-body reveal" style="max-width:480px;padding-bottom:48px;">
+        Not a skills matrix padded for recruiters. The things I reach for first,
+        know well enough to debug at 2 AM, and have deployed to production.
+      </p>
+    </div>
+
+    <!-- Skill table -->
+    {% for group in skill_groups %}
+    <div class="reveal" style="border-top:1px solid var(--border);
+                                display:grid;grid-template-columns:200px 1fr;
+                                {% if forloop.last %}border-bottom:1px solid var(--border);{% endif %}">
+      <!-- Label col -->
+      <div style="padding:28px 24px 28px 0;border-right:1px solid var(--border);">
+        <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--accent);
+                  letter-spacing:0.08em;text-transform:uppercase;padding-top:2px;">{{ group.name }}</p>
+      </div>
+      <!-- Skills col -->
+      <div style="padding:28px 0 28px 32px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;">
+        {% for skill in group.skills %}
+          <span style="
+            display:inline-flex;align-items:center;padding:5px 10px;
+            border:1px solid var(--border);border-radius:4px;
+            font-family:var(--font-mono);font-size:0.8125rem;color:var(--text-2);
+            transition:border-color 140ms,color 140ms;"
+            onmouseover="this.style.borderColor='var(--border-2)';this.style.color='var(--text-1)'"
+            onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-2)'">
+            {{ skill }}
+          </span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- Note -->
+    <div class="reveal" style="padding:32px 0;border-top:1px solid var(--border);margin-top:0;">
+      <p style="font-size:0.875rem;color:var(--text-3);max-width:520px;line-height:1.7;">
+        <span style="color:var(--text-2);font-weight:500;">Not on this list</span> doesn't mean
+        I can't use it — just that I don't want to pretend I'm deep in something I've only read about.
+        If you need something specific, <a href="/contact/" style="color:var(--accent);">ask</a>.
+      </p>
+    </div>
+
+    <div style="height:80px;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  @media(max-width:700px){
+    div[style*="grid-template-columns:200px 1fr"]{grid-template-columns:1fr!important;}
+    div[style*="border-right:1px solid var(--border)"]{border-right:none!important;border-bottom:1px solid var(--border);padding-bottom:16px!important;}
+  }
+</style>
+{% endblock %}
